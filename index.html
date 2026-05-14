@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a14" />
+  <title>Neon Casino</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">♠</span>
+      <h1>NEON <span class="accent">CASINO</span></h1>
+    </div>
+
+    <div class="header-right">
+      <div id="wallet" class="wallet">
+        <span class="wallet-label">Balance</span>
+        <span class="wallet-amount">$<span id="balance">1000</span></span>
+      </div>
+      <button id="reset-btn" class="ghost-btn" title="Reset balance to $1000">Reset</button>
+      <button id="stats-btn" class="ghost-btn" title="View statistics">Stats</button>
+    </div>
+  </header>
+
+  <nav class="game-nav">
+    <button class="nav-btn active" data-game="home">Home</button>
+    <button class="nav-btn" data-game="slots">🎰 Slots</button>
+    <button class="nav-btn" data-game="roulette">🎡 Roulette</button>
+    <button class="nav-btn" data-game="blackjack">🃏 Blackjack</button>
+    <button class="nav-btn" data-game="crash">📈 Crash</button>
+  </nav>
+
+  <main id="game-container">
+  </main>
+
+  <div id="notifications" class="notifications"></div>
+
+  <div id="modal-root" class="modal-root hidden">
+    <div class="modal">
+      <button class="modal-close" id="modal-close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>Play responsibly. Fake credits only — no real money.</span>
+  </footer>
+
+  <script src="utils/rng.js"></script>
+  <script src="utils/storage.js"></script>
+  <script src="utils/helpers.js"></script>
+
+  <script src="ui/notifications.js"></script>
+  <script src="ui/animations.js"></script>
+  <script src="ui/wallet.js"></script>
+
+  <script src="games/slots.js"></script>
+  <script src="games/roulette.js"></script>
+  <script src="games/blackjack.js"></script>
+  <script src="games/crash.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
