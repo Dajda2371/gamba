@@ -1,67 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0a0a14" />
-  <title>Neon Casino</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-
-  <header class="site-header">
-    <div class="brand">
-      <span class="brand-mark">♠</span>
-      <h1>NEON <span class="accent">CASINO</span></h1>
-    </div>
-
-    <div class="header-right">
-      <div id="wallet" class="wallet">
-        <span class="wallet-label">Balance</span>
-        <span class="wallet-amount">$<span id="balance">1000</span></span>
-      </div>
-      <button id="reset-btn" class="ghost-btn" title="Reset balance to $1000">Reset</button>
-      <button id="stats-btn" class="ghost-btn" title="View statistics">Stats</button>
-    </div>
-  </header>
-
-  <nav class="game-nav">
-    <button class="nav-btn active" data-game="home">Home</button>
-    <button class="nav-btn" data-game="slots">🎰 Slots</button>
-    <button class="nav-btn" data-game="roulette">🎡 Roulette</button>
-    <button class="nav-btn" data-game="blackjack">🃏 Blackjack</button>
-    <button class="nav-btn" data-game="crash">📈 Crash</button>
-  </nav>
-
-  <main id="game-container">
-  </main>
-
-  <div id="notifications" class="notifications"></div>
-
-  <div id="modal-root" class="modal-root hidden">
-    <div class="modal">
-      <button class="modal-close" id="modal-close">×</button>
-      <div id="modal-body"></div>
-    </div>
-  </div>
-
-  <footer class="site-footer">
-    <span>Play responsibly. Fake credits only — no real money.</span>
-  </footer>
-
-  <script src="utils/rng.js"></script>
-  <script src="utils/storage.js"></script>
-  <script src="utils/helpers.js"></script>
-
-  <script src="ui/notifications.js"></script>
-  <script src="ui/animations.js"></script>
-  <script src="ui/wallet.js"></script>
-
-  <script src="games/slots.js"></script>
-  <script src="games/roulette.js"></script>
-  <script src="games/blackjack.js"></script>
-  <script src="games/crash.js"></script>
-
-  <script src="app.js"></script>
-</body>
+    <html lang="cs">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>gamba</h1>
+        <section>
+            <div id="box0" class="box" onclick="roll(0)">0</div>
+            <div id="box1" class="box" onclick="roll(1)">1</div>
+            <div id="box2" class="box" onclick="roll(2)">2</div>
+            <div id="box3" class="box" onclick="roll(3)">3</div>
+            <div id="box4" class="box" onclick="roll(4)">4</div>
+            <div id="box5" class="box" onclick="roll(5)">5</div>
+            <div id="box6" class="box" onclick="roll(6)">6</div>
+            <div id="box7" class="box" onclick="roll(7)">7</div>
+            <div id="box8" class="box" onclick="roll(8)">8</div>
+            <div id="box9" class="box" onclick="roll(9)">9</div>
+            <div id="box10" class="box" onclick="roll(10)">10</div>
+            <div id="box11" class="box" onclick="roll(11)">11</div>
+            <div id="box12" class="box" onclick="roll(12)">12</div>
+            <div id="box13" class="box" onclick="roll(13)">13</div>
+            <div id="box14" class="box" onclick="roll(14)">14</div>
+            <div id="box15" class="box" onclick="roll(15)">15</div>
+            <div id="box16" class="box" onclick="roll(16)">16</div>
+            <div id="box17" class="box" onclick="roll(17)">17</div>
+            <div id="box18" class="box" onclick="roll(18)">18</div>
+            <div id="box19" class="box" onclick="roll(19)">19</div>
+            <div id="box20" class="box" onclick="roll(20)">20</div>
+            <div id="box21" class="box" onclick="roll(21)">21</div>
+            <div id="box22" class="box" onclick="roll(22)">22</div>
+            <div id="box23" class="box" onclick="roll(23)">23</div>
+            <div id="box24" class="box" onclick="roll(24)">24</div>
+            <div id="box25" class="box" onclick="roll(25)">25</div>
+            <div id="box26" class="box" onclick="roll(26)">26</div>
+            <div id="box27" class="box" onclick="roll(27)">27</div>
+            <div id="box28" class="box" onclick="roll(28)">28</div>
+            <div id="box29" class="box" onclick="roll(29)">29</div>
+            <div id="box30" class="box" onclick="roll(30)">30</div>
+            <div id="box31" class="box" onclick="roll(31)">31</div>
+            <div id="box32" class="box" onclick="roll(32)">32</div>
+            <div id="box33" class="box" onclick="roll(33)">33</div>
+            <div id="box34" class="box" onclick="roll(34)">34</div>
+            <div id="box35" class="box" onclick="roll(35)">35</div>
+            <div id="box36" class="box" onclick="roll(36)">36</div>
+        </section>
+        <script src="script.js"></script>
+    </body>
 </html>
