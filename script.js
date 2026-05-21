@@ -9,14 +9,14 @@ function roll(bet, money) {
         money = Number(prompt("How much do you want to bet?"))
     }
 
-    adjustBalance(-money)
+    moveBalance(-money)
     console.log(money)
 
     let n = Math.floor(Math.random() * 37)
 
     if (bet === n) {
         adjustBalance(36, money)
-    } else if (n === 0 && bet !== 0) {
+    } else if ((n === 0 && bet !== 0) || (n !== 0 && bet === 0)) {
         adjustBalance(0, money)
     } else if (bet % 2 === n % 2) {
         adjustBalance(2, money)
@@ -29,6 +29,10 @@ function roll(bet, money) {
 }
 
 function adjustBalance(multiplier, money) {
-    totalBalance += Number(money * multiplier)
+    moveBalance(Number(money * multiplier))
+}
+
+function moveBalance(amount) {
+    totalBalance += amount
     console.log(totalBalance)
 }
