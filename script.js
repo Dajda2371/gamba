@@ -11,7 +11,7 @@ function roll(bet, money) {
 
     let n = Math.floor(Math.random() * 37)
 
-    decideMultiplier()
+    adjustBalance(decideMultiplier(n, bet), money)
 }
 
 function adjustBalance(multiplier, money) {
@@ -25,16 +25,16 @@ function moveBalance(amount) {
 
 function decideMultiplier(n, bet) {
     if (bet === n) {
-        adjustBalance(36, money)
+        return 36
     } else if ((n === 0 && bet !== 0) || (n !== 0 && bet === 0)) {
-        adjustBalance(0, money)
+        return 0
     } else if (bet % 2 === n % 2) {
-        adjustBalance(2, money)
+        return 2
     } else if (bet % 2 !== n % 2) {
-        adjustBalance(0, money)
+        return 0
     } else {
         console.log("exception" +  bet + " " + n)
-        adjustBalance(0, money)
+        return 0
     }
 }
 
