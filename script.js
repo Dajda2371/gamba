@@ -1,4 +1,5 @@
 let totalBalance = 1000
+let ruleteRoll = null
 
 function roll(bet, money) {
     console.log("Current balance is " + totalBalance)
@@ -13,9 +14,9 @@ function roll(bet, money) {
 
     moveBalance(-money)
 
-    let n = generateRandomNumber()
+    generateRuleteRollNumber()
 
-    adjustBalance(decideMultiplier(n, bet), money)
+    adjustBalance(decideMultiplier(ruleteRoll, bet), money)
 
     checkIfMoneyNotZero(money)
 }
@@ -66,10 +67,10 @@ function defineMoney(money) {
     return money
 }
 
-function generateRandomNumber() {
-    let randomNumber = Math.floor(Math.random() * 37)
-    console.log("Random number is " + randomNumber)
-    return randomNumber
+function generateRuleteRollNumber() {
+    ruleteRoll = Math.floor(Math.random() * 37)
+    renderRulete()
+    console.log("Random number is " + ruleteRoll)
 }
 
 function checkIfMoneyNotZero(money) {
