@@ -3,13 +3,13 @@ let totalBalance = 1000
 function roll(bet, money) {
     console.log("Current balance is " + totalBalance)
 
+    money = defineMoney(money)
+
     if (userHasInsiufficientFunds(money)) {
         return
     }
 
     console.log("User bet on " + bet)
-
-    money = defineMoney(money)
 
     moveBalance(-money)
 
@@ -24,6 +24,7 @@ function adjustBalance(multiplier, money) {
 
 function moveBalance(amount) {
     totalBalance += amount
+    renderBalance()
     console.log("Curent balance is " + totalBalance)
 }
 
@@ -47,6 +48,7 @@ function decideMultiplier(n, bet) {
 function userHasInsiufficientFunds(money) {
     if (totalBalance < money) {
         console.log("userHasInsiufficientFunds true")
+        alert("Nedostatek peněz")
         return true
     } else {
         console.log("userHasInsiufficientFunds false")
