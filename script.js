@@ -16,6 +16,8 @@ function roll(bet, money) {
     let n = generateRandomNumber()
 
     adjustBalance(decideMultiplier(n, bet), money)
+
+    checkIfMoneyNotZero(money)
 }
 
 function adjustBalance(multiplier, money) {
@@ -68,4 +70,16 @@ function generateRandomNumber() {
     let randomNumber = Math.floor(Math.random() * 37)
     console.log("Random number is " + randomNumber)
     return randomNumber
+}
+
+function checkIfMoneyNotZero(money) {
+    if (totalBalance <= 0) {
+        alert("You lost all money, it will be reset to 1000")
+        resetMoney()
+    }
+}
+
+function resetMoney() {
+    totalBalance = 1000
+    renderBalance()
 }
