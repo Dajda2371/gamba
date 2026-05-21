@@ -1,15 +1,19 @@
 let totalBalance = 1000
 
 function roll(bet, money) {
+    console.log("Current balance is " + totalBalance)
+
     if (userHasInsiufficientFunds(money)) {
         return
     }
+
+    console.log("User bet on " + bet)
 
     money = defineMoney(money)
 
     moveBalance(-money)
 
-    let n = Math.floor(Math.random() * 37)
+    let n = generateRandomNumber()
 
     adjustBalance(decideMultiplier(n, bet), money)
 }
@@ -20,22 +24,24 @@ function adjustBalance(multiplier, money) {
 
 function moveBalance(amount) {
     totalBalance += amount
-    console.log(totalBalance)
+    console.log("Curent balance is " + totalBalance)
 }
 
 function decideMultiplier(n, bet) {
     if (bet === n) {
-        return 36
+        decidedMultiplier = 36
     } else if ((n === 0 && bet !== 0) || (n !== 0 && bet === 0)) {
-        return 0
+        decidedMultiplier = 0
     } else if (bet % 2 === n % 2) {
-        return 2
+        decidedMultiplier = 2
     } else if (bet % 2 !== n % 2) {
-        return 0
+        decidedMultiplier = 0
     } else {
         console.log("exception" +  bet + " " + n)
-        return 0
+        decidedMultiplier = 0
     }
+    console.log("Multiplier is " + decidedMultiplier)
+    return decidedMultiplier
 }
 
 function userHasInsiufficientFunds(money) {
@@ -52,6 +58,12 @@ function defineMoney(money) {
     if (money === undefined) {
         money = Number(prompt("How much do you want to bet?"))
     }
-    console.log("Current bet is " + money)
+    console.log("User bet " + money + " money")
     return money
+}
+
+function generateRandomNumber() {
+    let randomNumber = Math.floor(Math.random() * 37)
+    console.log("Random number is " + randomNumber)
+    return randomNumber
 }
