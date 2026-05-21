@@ -1,7 +1,16 @@
-let totalBalance = 0
+let totalBalance = 1000
 
 function roll(bet, money) {
+    if (totalBalance < money) {
+        return
+    }
+
+    if (money === undefined) {
+        money = Number(prompt("How much do you want to bet?"))
+    }
+
     adjustBalance(-money)
+    console.log(money)
 
     let n = Math.floor(Math.random() * 37)
 
