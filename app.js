@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 function attachNav() {
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const game = btn.dataset.game;
+      const game = btn.dataset.game; //hra kterou si uzivatel vybral
       showGame(game);
     });
   });
@@ -95,9 +95,9 @@ function renderHome(container) {
 function openModal(content) {
   const root = document.getElementById("modal-root");
   const body = document.getElementById("modal-body");
-  Helpers.clearChildren(body);
+  Helpers.clearChildren(body); //deklarovano v utils/helpers.js
   body.appendChild(content);
-  root.classList.remove("hidden");
+  root.classList.remove("hidden"); //ukaze to
 }
 
 function closeModal() {
