@@ -25,3 +25,8 @@ section {
 #box0 {
     background: #0a0;
 }
+
+img {
+    transition: transform 0.5s ease;
+    margin-top: 100px
+}
