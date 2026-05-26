@@ -18,7 +18,7 @@ function roll(bet, money) {
 
     adjustBalance(decideMultiplier(ruleteRoll, bet), money)
 
-    checkIfMoneyNotZero(money)
+    checkIfMoneyNotZero()
 }
 
 function adjustBalance(multiplier, money) {
@@ -73,14 +73,24 @@ function generateRuleteRollNumber() {
     console.log("Random number is " + ruleteRoll)
 }
 
-function checkIfMoneyNotZero(money) {
+function checkIfMoneyNotZero() {
     if (totalBalance <= 0) {
-        alert("You lost all money, it will be reset to 1000")
-        resetMoney()
+        Object.assign(
+            document.getElementById("reset-btn"), {
+                style: `display: block`
+            }
+        )
+    } else {
+        Object.assign(
+            document.getElementById("reset-btn"), {
+                style: `display: none`
+            }
+        )
     }
 }
 
 function resetMoney() {
     totalBalance = 1000
     renderBalance()
+    checkIfMoneyNotZero()
 }
